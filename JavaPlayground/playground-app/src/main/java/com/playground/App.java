@@ -1,22 +1,57 @@
 package com.playground;
 
-import com.playground.Threaded.ThreadImpl;
-import com.playground.Threaded.CommonDataStore.StaticCounter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import com.playground.FizzBuzz.FizzBuzz;
 
 public class App 
 {
     public static void main( String[] args ) throws InterruptedException
     {
+        int n = 15; 
+        FizzBuzz fizzBuzz = new FizzBuzz(n) ; 
+        ExecutorService executor = Executors.newFixedThreadPool(4) ; 
+        
+        executor.execute(() -> {
+            try {
+                fizzBuzz.fizz();
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        });
 
-        System.out.println("Before running the two threads counter value:" +  StaticCounter.counter); 
-        ThreadImpl thread1 = new ThreadImpl("Thread-1");
-        thread1.start();
-        ThreadImpl thread2 = new ThreadImpl("Thread-2");
-        thread2.start();
+          executor.execute(() -> {
+            try {
+                fizzBuzz.buzz();
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        });
+
+          executor.execute(() -> {
+            try {
+                fizzBuzz.fizzBuzz();
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        });
 
 
-        thread1.join() ; 
-        thread2.join() ; 
-        System.out.println("After running the two threads counter value:" +  StaticCounter.counter); 
+          executor.execute(() -> {
+            try {
+                fizzBuzz.number();
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+        });
+
+        Thread.sleep(5000) ;
+        
+        executor.shutdownNow() ; 
     }
 }
